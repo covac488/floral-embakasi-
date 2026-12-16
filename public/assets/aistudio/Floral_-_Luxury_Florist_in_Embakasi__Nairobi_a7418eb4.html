@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Floral | Luxury Blooms & Same-Day Delivery in Embakasi, Nairobi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              950: '#06261d',
+              900: '#0d3b2e',
+              800: '#135240',
+              700: '#1b6d56',
+            },
+            cream: '#FAF7F2',
+            blush: '#F6E7E4',
+            gold: {
+              DEFAULT: '#C89B3C',
+              light: '#E2BE6B',
+              dark: '#9E7724',
+            },
+            mpesa: {
+              DEFAULT: '#43B02A',
+              dark: '#338A1F',
+              light: '#EBF8E8',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #0d3b2e;
+      overflow-x: hidden;
+    }
+
+    /* Live Botanical Animations per Flower Type */
+    @keyframes swayGentle {
+      0%, 100% { transform: rotate(-3deg) translateY(0px); }
+      50% { transform: rotate(3.5deg) translateY(-3px); }
+    }
+    @keyframes bloomPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 6px 12px rgba(13, 59, 46, 0.12)); }
+      50% { transform: scale(1.07); filter: drop-shadow(0 12px 20px rgba(200, 155, 60, 0.28)); }
+    }
+    @keyframes sunRotate {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(6deg) scale(1.05); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    @keyframes floatSparkle {
+      0%, 100% { transform: translateY(0px) scale(0.85); opacity: 0.45; }
+      50% { transform: translateY(-9px) scale(1.2); opacity: 1; }
+    }
+    @keyframes breatheWave {
+      0%, 100% { transform: translateY(0px) skewX(0deg); }
+      33% { transform: translateY(-4px) skewX(1.5deg); }
+      66% { transform: translateY(-2px) skewX(-1.5deg); }
+    }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); }
+      100% { transform: translateX(220%) skewX(-20deg); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.85; }
+      70% { transform: scale(1.85); opacity: 0; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -36; }
+    }
+
+    .anim-rose {
+      transform-origin: 50% 88%;
+      animation: swayGentle 4.2s ease-in-out infinite;
+    }
+    .anim-sunflower {
+      transform-origin: 50% 50%;
+      animation: sunRotate 6s ease-in-out infinite;
+    }
+    .anim-lily {
+      transform-origin: 50% 85%;
+      animation: bloomPulse 3.8s ease-in-out infinite;
+    }
+    .anim-orchid {
+      transform-origin: 50% 80%;
+      animation: breatheWave 4.6s ease-in-out infinite;
+    }
+    .anim-peony {
+      transform-origin: 50% 55%;
+      animation: bloomPulse 4.5s ease-in-out infinite;
+    }
+    .anim-tropical {
+      transform-origin: 45% 90%;
+      animation: swayGentle 3.6s ease-in-out infinite;
+    }
+
+    .sparkle-1 { animation: floatSparkle 2.8s ease-in-out infinite; }
+    .sparkle-2 { animation: floatSparkle 3.4s ease-in-out infinite 0.8s; }
+    .sparkle-3 { animation: floatSparkle 3.1s ease-in-out infinite 1.5s; }
+
+    .flower-card:hover .flower-stage {
+      transform: scale(1.08) translateY(-4px);
+    }
+    .flower-card:hover .shimmer-bar {
+      animation: shimmerSweep 1.1s ease-in-out;
+    }
+    .flower-stage {
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pulse-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #43B02A;
+      animation: pulseRing 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+
+    .route-dash {
+      stroke-dasharray: 8 6;
+      animation: dashMove 1.4s linear infinite;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FAF7F2; }
+    ::-webkit-scrollbar-thumb { background: #C5BDB0; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0d3b2e; }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-emerald-900 selection:text-cream">
+
+  <!-- Ambient Floating Petals Canvas -->
+  <canvas id="petals-canvas" class="fixed inset-0 pointer-events-none z-10"></canvas>
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-emerald-950 text-cream/90 text-xs sm:text-sm py-2 px-4 text-center relative z-20 border-b border-gold/20">
+    <span class="inline-flex items-center gap-2 flex-wrap justify-center">
+      <span class="inline-block w-2 h-2 rounded-full bg-mpesa animate-pulse"></span>
+      <span>Fresh Kenyan Blooms from <strong>Embakasi, Nairobi</strong> &bull; Same-Day Dispatch across Nairobi &bull; Instant <strong>M-Pesa</strong> Checkout</span>
+    </span>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-emerald-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-900 flex items-center justify-center shadow-md group-hover:bg-emerald-800 transition">
+          <svg class="w-6 h-6 text-gold-light" viewBox="0 0 32 32" fill="none">
+            <path d="M16 4C18.5 9 23 11 26 16C21 18.5 18.5 23 16 28C13.5 23 11 18.5 6 16C9 11 13.5 9 16 4Z" stroke="currentColor" stroke-width="2" fill="rgba(226,190,107,0.18)"/>
+            <circle cx="16" cy="16" r="3" fill="currentColor"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-emerald-950 block leading-none">Floral</span>
+          <span class="text-[11px] uppercase tracking-[0.2em] text-emerald-800/80 font-medium">Embakasi &bull; Nairobi</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-emerald-900">
+        <a href="#collections" class="hover:text-gold-dark transition">Collections</a>
+        <a href="#live-blooms" class="hover:text-gold-dark transition">Live Blooms</a>
+        <a href="#embakasi-hub" class="hover:text-gold-dark transition">Embakasi Studio</a>
+      </nav>
+
+      <!-- Action Buttons: Track Order + Cart -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Prominent Track Order Button -->
+        <button id="open-tracker-btn" type="button" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-full bg-blush hover:bg-emerald-900 text-emerald-950 hover:text-cream border border-emerald-900/15 text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer">
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-mpesa opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-mpesa"></span>
+          </span>
+          <span>Track Order</span>
+        </button>
+
+        <!-- Cart Button -->
+        <button id="open-cart-btn" type="button" class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-900 hover:bg-emerald-800 text-cream text-xs sm:text-sm font-semibold transition shadow-md cursor-pointer">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 text-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span class="hidden sm:inline">Bouquet Bag</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-emerald-950 text-xs font-bold">2</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-900/5 border border-emerald-900/15 text-emerald-900 text-xs font-semibold tracking-wide">
+            <svg class="w-4 h-4 text-gold-dark" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+            <span>Handcrafted in Embakasi, Nairobi &bull; Delivered Fresh</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-emerald-950 leading-[1.06] tracking-tight">
+            Living Kenyan Blooms, <span class="italic font-medium text-emerald-800">Arranged with Soul.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-emerald-900/80 max-w-2xl leading-relaxed">
+            Harvested fresh from highland farms in Limuru and Naivasha and styled at our <strong>Embakasi studio</strong>. Watch each botanical variety breathe in our live showcase, pay seamlessly with <strong>M-Pesa</strong>, and track your rider across Nairobi in real time.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#collections" class="px-6 py-3.5 rounded-full bg-emerald-900 hover:bg-emerald-800 text-cream font-semibold text-sm sm:text-base shadow-lg shadow-emerald-950/15 transition">
+              Explore Live Blooms
+            </a>
+            <button id="hero-mpesa-quick-btn" type="button" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-mpesa hover:bg-mpesa-dark text-white font-semibold text-sm sm:text-base shadow-lg shadow-mpesa/25 transition cursor-pointer">
+              <span class="px-1.5 py-0.5 rounded bg-white text-mpesa font-extrabold text-xs tracking-tight">M-PESA</span>
+              <span>Express Checkout</span>
+            </button>
+          </div>
+
+          <!-- Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-emerald-900/10 max-w-lg">
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-emerald-950">45 min</p>
+              <p class="text-xs text-emerald-900/70">Embakasi & Syokimau Express</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-emerald-950">100%</p>
+              <p class="text-xs text-emerald-900/70">Farm-Fresh Kenyan Stems</p>
+            </div>
+            <div>
+              <p class="font-serif text-2xl sm:text-3xl font-bold text-emerald-950">Live GPS</p>
+              <p class="text-xs text-emerald-900/70">Rider Route Tracking</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Live Botanical Showcase Card -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 p-6 sm:p-8 text-cream shadow-2xl border border-gold/25 overflow-hidden">
+            <!-- Decorative Glow -->
+            <div class="absolute -top-20 -right-20 w-56 h-56 rounded-full bg-gold/20 blur-3xl"></div>
+            <div class="absolute -bottom-20 -left-20 w-56 h-56 rounded-full bg-blush/15 blur-3xl"></div>
+
+            <div class="relative z-10 flex items-center justify-between mb-4">
+              <span class="text-xs uppercase tracking-[0.2em] text-gold-light font-semibold">Live Botanical Preview</span>
+              <span class="inline-flex items-center gap-1.5 text-xs bg-white/10 px-3 py-1 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-mpesa animate-ping"></span>
+                <span>Interactive Motion</span>
+              </span>
+            </div>
+
+            <!-- Interactive Hero Flower Stage -->
+            <div id="hero-flower-preview" class="relative h-64 sm:h-72 rounded-2xl bg-emerald-950/50 border border-white/10 flex flex-col items-center justify-center p-4 overflow-hidden">
+              <!-- Populated by JS with live animated flower SVG -->
+            </div>
+
+            <!-- Switcher Pills for Live Hero Flower -->
+            <div class="mt-5">
+              <p class="text-xs text-cream/70 mb-2.5">Tap a species to inspect its live bloom motion:</p>
+              <div id="hero-species-tabs" class="grid grid-cols-3 gap-2">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog & Live Animated Flower Varieties Section -->
+  <section id="collections" class="py-16 sm:py-20 bg-white/70 border-y border-emerald-900/10 relative z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs uppercase tracking-[0.22em] text-gold-dark font-bold">Living Botanical Catalog</span>
+          <h2 id="live-blooms" class="font-serif text-3xl sm:text-5xl font-bold text-emerald-950 mt-1">
+            Signature Flower Varieties
+          </h2>
+          <p class="text-sm sm:text-base text-emerald-900/75 mt-2 max-w-xl">
+            Every bloom features custom live motion illustrating its natural petal sway, pollen shimmer, and opening rhythm.
+          </p>
+        </div>
+
+        <!-- Search Box -->
+        <div class="relative w-full md:w-72">
+          <input id="flower-search" type="text" placeholder="Search roses, lilies, orchids..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-cream border border-emerald-900/15 text-sm text-emerald-950 placeholder:text-emerald-900/45 focus:outline-none focus:ring-2 focus:ring-emerald-800" />
+          <svg class="w-4 h-4 text-emerald-900/50 absolute left-3.5 top-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="category-filters" class="flex items-center gap-2.5 overflow-x-auto pb-3 mb-8 no-scrollbar">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Flower Cards Grid -->
+      <div id="flower-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Embakasi Studio & Nairobi Delivery Zones Section -->
+  <section id="embakasi-hub" class="py-16 sm:py-24 relative z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-emerald-950 text-cream p-6 sm:p-12 shadow-2xl border border-gold/20 overflow-hidden relative">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="inline-block px-3 py-1 rounded-full bg-gold/20 text-gold-light text-xs font-semibold uppercase tracking-widest">
+              Our Flagship Studio
+            </span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold leading-tight">
+              Rooted in Embakasi, Delivering Across Nairobi.
+            </h2>
+            <p class="text-cream/80 text-sm sm:text-base leading-relaxed">
+              Visit our cold-chain floral workshop along <strong>Airport North Road, near Taj Mall / Fedha Junction, Embakasi, Nairobi</strong>. Walk-in bouquet wrapping and instant M-Pesa Till payments available daily.
+            </p>
+
+            <div class="grid sm:grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p class="text-xs uppercase tracking-wider text-gold-light font-semibold">Studio Address</p>
+                <p class="text-sm font-medium mt-1">Airport North Rd, Embakasi</p>
+                <p class="text-xs text-cream/70 mt-0.5">Near Fedha & Tassia Stage, Nairobi</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p class="text-xs uppercase tracking-wider text-gold-light font-semibold">Hours & Dispatch</p>
+                <p class="text-sm font-medium mt-1">Mon – Sun: 7:00 AM – 9:30 PM</p>
+                <p class="text-xs text-cream/70 mt-0.5">Tel / WhatsApp: +254 712 489 300</p>
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button id="hub-track-btn" type="button" class="px-5 py-3 rounded-full bg-gold hover:bg-gold-light text-emerald-950 font-bold text-sm transition cursor-pointer">
+                Track a Nairobi Delivery
+              </button>
+              <button id="hub-mpesa-btn" type="button" class="px-5 py-3 rounded-full bg-mpesa hover:bg-mpesa-dark text-white font-semibold text-sm transition cursor-pointer">
+                Pay via M-Pesa Now
+              </button>
+            </div>
+          </div>
+
+          <!-- Stylized Nairobi Delivery Radar & Zones Card -->
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl bg-emerald-900/70 border border-white/15 p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="font-serif text-xl font-bold text-white">Nairobi Same-Day Dispatch Zones</h3>
+                  <p class="text-xs text-cream/70">Live rider dispatch from Floral Embakasi Hub</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-mpesa/20 text-mpesa-light border border-mpesa/40 text-xs font-semibold">
+                  Riders Active
+                </span>
+              </div>
+
+              <!-- Stylized Map SVG -->
+              <div class="relative rounded-xl bg-emerald-950/90 border border-white/10 p-4 mb-4 overflow-hidden">
+                <svg viewBox="0 0 420 190" class="w-full h-44">
+                  <!-- Subtle Grid -->
+                  <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+                    <line x1="0" y1="45" x2="420" y2="45"/><line x1="0" y1="95" x2="420" y2="95"/><line x1="0" y1="145" x2="420" y2="145"/>
+                    <line x1="105" y1="0" x2="105" y2="190"/><line x1="210" y1="0" x2="210" y2="190"/><line x1="315" y1="0" x2="315" y2="190"/>
+                  </g>
+                  <!-- Express Routes from Embakasi -->
+                  <path d="M 275 115 Q 210 85 145 75" fill="none" stroke="#E2BE6B" stroke-width="2" class="route-dash"/>
+                  <path d="M 275 115 Q 320 135 365 150" fill="none" stroke="#43B02A" stroke-width="2" class="route-dash"/>
+                  <path d="M 275 115 Q 225 130 165 145" fill="none" stroke="#E2BE6B" stroke-width="2" class="route-dash"/>
+                  <path d="M 275 115 Q 175 55 75 45" fill="none" stroke="#F6E7E4" stroke-width="1.8" class="route-dash"/>
+
+                  <!-- Embakasi Hub Pin -->
+                  <circle cx="275" cy="115" r="14" fill="rgba(67,176,42,0.25)"/>
+                  <circle cx="275" cy="115" r="6" fill="#43B02A" stroke="#fff" stroke-width="2"/>
+                  <text x="275" y="138" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">EMBAKASI HUB</text>
+
+                  <!-- Other Nairobi Nodes -->
+                  <circle cx="365" cy="150" r="4.5" fill="#E2BE6B"/>
+                  <text x="365" y="170" text-anchor="middle" fill="#cream" font-size="10" opacity="0.85">Syokimau</text>
+
+                  <circle cx="165" cy="145" r="4.5" fill="#E2BE6B"/>
+                  <text x="165" y="165" text-anchor="middle" fill="#cream" font-size="10" opacity="0.85">South B / C</text>
+
+                  <circle cx="145" cy="75" r="4.5" fill="#E2BE6B"/>
+                  <text x="145" y="62" text-anchor="middle" fill="#cream" font-size="10" opacity="0.85">Nairobi CBD</text>
+
+                  <circle cx="75" cy="45" r="4.5" fill="#F6E7E4"/>
+                  <text x="75" y="32" text-anchor="middle" fill="#cream" font-size="10" opacity="0.85">Westlands / Kilimani</text>
+                </svg>
+              </div>
+
+              <!-- Zone Fee Pills -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex justify-between">
+                  <span class="text-cream/80">Embakasi / Fedha</span>
+                  <span class="font-bold text-mpesa-light">KES 150</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex justify-between">
+                  <span class="text-cream/80">Syokimau / Utawala</span>
+                  <span class="font-bold text-gold-light">KES 250</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex justify-between">
+                  <span class="text-cream/80">Donholm / Buruburu</span>
+                  <span class="font-bold text-gold-light">KES 250</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex justify-between">
+                  <span class="text-cream/80">South B / South C</span>
+                  <span class="font-bold text-gold-light">KES 300</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex justify-between">
+                  <span class="text-cream/80">CBD / Upper Hill</span>
+                  <span class="font-bold text-gold-light">KES 350</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-white/5 border border-white/10 flex justify-between">
+                  <span class="text-cream/80">Westlands / Karen</span>
+                  <span class="font-bold text-gold-light">KES 450</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-emerald-950 text-cream/80 border-t border-white/10 py-10 relative z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="flex items-center gap-2.5">
+        <span class="font-serif text-2xl font-bold text-white">Floral</span>
+        <span>&bull; Embakasi, Nairobi, Kenya</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <button id="footer-track-btn" type="button" class="hover:text-gold-light transition cursor-pointer">Track Order</button>
+        <a href="#collections" class="hover:text-gold-light transition">Bouquets</a>
+        <span class="text-mpesa-light font-semibold">M-Pesa Till: 849210</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <div id="cart-drawer-backdrop" class="fixed inset-0 bg-emerald-950/60 backdrop-blur-xs z-40 hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col border-l border-emerald-900/15">
+    <!-- Drawer Header -->
+    <div class="p-5 border-b border-emerald-900/10 flex items-center justify-between bg-white">
+      <div>
+        <h3 class="font-serif text-2xl font-bold text-emerald-950">Your Bouquet Bag</h3>
+        <p class="text-xs text-emerald-900/65">Dispatched fresh from Embakasi, Nairobi</p>
+      </div>
+      <button id="close-cart-btn" type="button" class="p-2 rounded-full hover:bg-emerald-900/10 text-emerald-950 transition cursor-pointer" aria-label="Close bag">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Drawer Scrollable Content -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <!-- Cart Items List -->
+      <div id="cart-items-container" class="space-y-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Delivery Zone Selector -->
+      <div class="p-4 rounded-2xl bg-white border border-emerald-900/10 space-y-3">
+        <label for="delivery-zone-select" class="block text-xs font-bold uppercase tracking-wider text-emerald-900">
+          Nairobi Delivery Location
+        </label>
+        <select id="delivery-zone-select" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-emerald-900/15 text-sm font-medium text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-800">
+          <option value="150" data-zone="Embakasi (Fedha / Tassia / Nyayo Estate)">Embakasi (Fedha / Tassia / Nyayo) — KES 150</option>
+          <option value="250" data-zone="Syokimau / Utawala / Pipeline">Syokimau / Utawala / Pipeline — KES 250</option>
+          <option value="250" data-zone="Donholm / Buruburu / Greenspan">Donholm / Buruburu / Greenspan — KES 250</option>
+          <option value="300" data-zone="South B / South C / Lang'ata">South B / South C / Lang'ata — KES 300</option>
+          <option value="350" data-zone="Nairobi CBD / Upper Hill / Kilimani">Nairobi CBD / Upper Hill / Kilimani — KES 350</option>
+          <option value="450" data-zone="Westlands / Lavington / Karen">Westlands / Lavington / Karen — KES 450</option>
+        </select>
+
+        <div>
+          <label for="gift-note-input" class="block text-xs font-semibold text-emerald-900/75 mb-1">Complimentary Card Message (Optional)</label>
+          <input id="gift-note-input" type="text" placeholder="e.g. Happy Anniversary my love!" class="w-full px-3.5 py-2 rounded-xl bg-cream border border-emerald-900/15 text-xs text-emerald-950 focus:outline-none focus:ring-2 focus:ring-emerald-800" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Footer & Pay via M-Pesa Button -->
+    <div class="p-5 bg-white border-t border-emerald-900/10 space-y-3.5">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-emerald-900/75">
+          <span>Blooms Subtotal</span>
+          <span id="cart-subtotal" class="font-semibold text-emerald-950">KES 0</span>
+        </div>
+        <div class="flex justify-between text-emerald-900/75">
+          <span>Nairobi Rider Fee</span>
+          <span id="cart-delivery-fee" class="font-semibold text-emerald-950">KES 150</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-emerald-950 pt-2 border-t border-emerald-900/10">
+          <span>Total Payable</span>
+          <span id="cart-total" class="text-lg">KES 0</span>
+        </div>
+      </div>
+
+      <!-- Authentic Safaricom M-Pesa Pay Button -->
+      <button id="checkout-mpesa-btn" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-mpesa hover:bg-mpesa-dark text-white font-bold text-base shadow-lg shadow-mpesa/30 transition flex items-center justify-center gap-3 cursor-pointer">
+        <span class="px-2 py-0.5 rounded-md bg-white text-mpesa font-black text-xs tracking-wider shadow-xs">M-PESA</span>
+        <span>Pay via M-Pesa</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== M-PESA STK PUSH PAYMENT MODAL ==================== -->
+  <div id="mpesa-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emerald-950/75 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-emerald-900/15 animate-[fadeIn_0.2s_ease-out]">
+      <!-- M-Pesa Branded Header -->
+      <div class="bg-mpesa px-6 py-5 text-white flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="bg-white text-mpesa font-black px-2.5 py-1 rounded-lg text-sm tracking-tight shadow-xs">
+            M-PESA
+          </div>
+          <div>
+            <h3 class="font-bold text-lg leading-tight">Lipa Na M-Pesa Express</h3>
+            <p class="text-xs text-white/90">Floral Embakasi &bull; Buy Goods Till 849210</p>
+          </div>
+        </div>
+        <button id="close-mpesa-btn" type="button" class="p-1.5 rounded-full hover:bg-white/20 text-white transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Step 1: Enter Kenyan Phone Number -->
+      <div id="mpesa-step-form" class="p-6 space-y-5">
+        <div class="p-4 rounded-2xl bg-mpesa-light border border-mpesa/25 flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-emerald-900/70 uppercase">Amount to Pay</p>
+            <p id="mpesa-amount-display" class="text-2xl font-extrabold text-emerald-950">KES 4,650</p>
+          </div>
+          <div class="text-right">
+            <p class="text-xs text-emerald-900/70">Delivery Zone</p>
+            <p id="mpesa-zone-display" class="text-xs font-bold text-emerald-950 max-w-[160px] truncate">Embakasi</p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label for="mpesa-phone-input" class="block text-sm font-bold text-emerald-950">
+            Safaricom M-Pesa Phone Number
+          </label>
+          <div class="relative flex items-center">
+            <span class="absolute left-3.5 text-sm font-bold text-emerald-900/70 flex items-center gap-1.5">
+              <span>🇰🇪</span>
+              <span>+254</span>
+            </span>
+            <input id="mpesa-phone-input" type="tel" value="0712 345 678" placeholder="07XX XXX XXX" class="w-full pl-20 pr-4 py-3 rounded-xl border-2 border-emerald-900/15 focus:border-mpesa focus:outline-none text-base font-semibold text-emerald-950" />
+          </div>
+          <p id="mpesa-phone-error" class="text-xs text-red-600 font-medium hidden">Please enter a valid Kenyan Safaricom number (e.g., 0712345678).</p>
+        </div>
+
+        <div class="space-y-2">
+          <label for="recipient-name-input" class="block text-xs font-bold text-emerald-900/80 uppercase tracking-wider">
+            Recipient Name (For Rider Delivery)
+          </label>
+          <input id="recipient-name-input" type="text" value="Wanjiku Kamau" placeholder="Recipient's full name" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-900/15 text-sm text-emerald-950 focus:border-mpesa focus:outline-none" />
+        </div>
+
+        <button id="send-stk-btn" type="button" class="w-full py-3.5 rounded-2xl bg-mpesa hover:bg-mpesa-dark text-white font-bold text-base shadow-lg shadow-mpesa/25 transition cursor-pointer">
+          Send M-Pesa Prompt to Phone
+        </button>
+      </div>
+
+      <!-- Step 2: STK Push Waiting State -->
+      <div id="mpesa-step-waiting" class="p-8 text-center space-y-5 hidden">
+        <div class="relative w-20 h-20 mx-auto flex items-center justify-center rounded-full bg-mpesa-light text-mpesa pulse-ring">
+          <svg class="w-10 h-10 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+          </svg>
+        </div>
+        <div class="space-y-1.5">
+          <h4 class="font-bold text-xl text-emerald-950">Check Your Phone</h4>
+          <p class="text-sm text-emerald-900/75">
+            An M-Pesa STK prompt for <strong id="stk-amount-text" class="text-emerald-950">KES 4,650</strong> has been sent to <strong id="stk-phone-text" class="text-mpesa-dark">0712 345 678</strong>.
+          </p>
+          <p class="text-xs text-emerald-900/60 pt-1">Enter your M-Pesa PIN on your handset to complete payment...</p>
+        </div>
+        <div class="w-full bg-gray-100 rounded-full h-2 overflow-hidden">
+          <div id="stk-progress-bar" class="bg-mpesa h-full w-1/3 transition-all duration-500 rounded-full"></div>
+        </div>
+      </div>
+
+      <!-- Step 3: Payment Confirmed & Live Order Created -->
+      <div id="mpesa-step-success" class="p-6 sm:p-7 text-center space-y-5 hidden">
+        <div class="w-16 h-16 mx-auto rounded-full bg-mpesa text-white flex items-center justify-center shadow-lg shadow-mpesa/30">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        </div>
+
+        <div>
+          <span class="px-3 py-1 rounded-full bg-mpesa-light text-mpesa-dark text-xs font-bold uppercase tracking-wider">Payment Confirmed</span>
+          <h4 class="font-serif text-2xl font-bold text-emerald-950 mt-2">Asante! Your Blooms Are Being Prepared</h4>
+          <p class="text-xs text-emerald-900/70 mt-1">Our Embakasi florists have received your order.</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-cream border border-emerald-900/10 text-left space-y-2 text-xs">
+          <div class="flex justify-between">
+            <span class="text-emerald-900/65">M-Pesa Receipt:</span>
+            <span id="receipt-code-display" class="font-mono font-bold text-emerald-950">SL94K8M2P1</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-emerald-900/65">Tracking ID:</span>
+            <span id="new-order-id-display" class="font-mono font-bold text-mpesa-dark">FLR-2026-8492</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-emerald-900/65">Dispatch Hub:</span>
+            <span class="font-semibold text-emerald-950">Floral Embakasi, Nairobi</span>
+          </div>
+        </div>
+
+        <button id="track-new-order-btn" type="button" class="w-full py-3.5 rounded-2xl bg-emerald-900 hover:bg-emerald-800 text-cream font-bold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>Track Live Rider Delivery</span>
+          <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIVE ORDER TRACKING MODAL ==================== -->
+  <div id="tracker-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emerald-950/75 backdrop-blur-xs">
+    <div class="bg-cream rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-emerald-900/15 max-h-[92vh] flex flex-col">
+      <!-- Tracker Header -->
+      <div class="bg-emerald-950 text-cream px-6 py-5 flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-mpesa animate-ping"></span>
+            <span class="text-xs uppercase tracking-[0.2em] text-gold-light font-semibold">Live Nairobi Dispatch Radar</span>
+          </div>
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-0.5">Track Your Floral Delivery</h3>
+        </div>
+        <button id="close-tracker-btn" type="button" class="p-2 rounded-full hover:bg-white/10 text-cream transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Tracker Body -->
+      <div class="p-6 overflow-y-auto space-y-6">
+        <!-- Order ID Search Form -->
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="tracking-id-input" type="text" value="FLR-2026-8492" placeholder="Enter Order ID (e.g. FLR-2026-8492)" class="flex-1 px-4 py-3 rounded-2xl bg-white border border-emerald-900/15 font-mono text-sm font-bold text-emerald-950 uppercase focus:outline-none focus:ring-2 focus:ring-emerald-800" />
+          <button id="lookup-order-btn" type="button" class="px-6 py-3 rounded-2xl bg-emerald-900 hover:bg-emerald-800 text-cream font-semibold text-sm transition cursor-pointer">
+            Locate Order
+          </button>
+        </div>
+
+        <!-- Live Map Route Visualization -->
+        <div class="rounded-2xl bg-emerald-900 text-cream p-5 relative overflow-hidden border border-gold/20">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <p class="text-xs text-cream/70">Order <span id="tracked-order-code" class="font-mono font-bold text-gold-light">FLR-2026-8492</span></p>
+              <h4 id="tracked-status-headline" class="font-serif text-xl font-bold">Rider En Route from Embakasi Hub</h4>
+            </div>
+            <span id="tracked-eta-badge" class="px-3 py-1 rounded-full bg-mpesa text-white text-xs font-bold">
+              ETA: 18 mins
+            </span>
+          </div>
+
+          <!-- Animated Nairobi Route Progress Bar & SVG -->
+          <div class="bg-emerald-950/75 rounded-xl p-4 border border-white/10">
+            <svg viewBox="0 0 460 110" class="w-full h-24">
+              <!-- Route Line -->
+              <line x1="45" y1="55" x2="415" y2="55" stroke="rgba(255,255,255,0.2)" stroke-width="4" stroke-linecap="round"/>
+              <line id="tracker-progress-line" x1="45" y1="55" x2="295" y2="55" stroke="#43B02A" stroke-width="4" stroke-linecap="round"/>
+
+              <!-- Origin: Embakasi -->
+              <circle cx="45" cy="55" r="8" fill="#E2BE6B"/>
+              <text x="45" y="83" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Embakasi Studio</text>
+
+              <!-- Midpoint: Mombasa Rd / Airport North -->
+              <circle cx="230" cy="55" r="6" fill="#43B02A"/>
+              <text x="230" y="83" text-anchor="middle" fill="#cream" font-size="9.5" opacity="0.85">Airport North / Cabanas</text>
+
+              <!-- Destination -->
+              <circle cx="415" cy="55" r="8" fill="#F6E7E4"/>
+              <text id="tracked-dest-label" x="415" y="83" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Syokimau / Nairobi</text>
+
+              <!-- Live Moving Rider Bike Marker -->
+              <g id="rider-marker" transform="translate(295, 36)">
+                <rect x="-24" y="-14" width="48" height="20" rx="10" fill="#43B02A"/>
+                <text x="0" y="-1" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold">RIDER</text>
+                <polygon points="-4,6 4,6 0,12" fill="#43B02A"/>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Rider & Order Info Strip -->
+          <div class="grid sm:grid-cols-3 gap-3 mt-4 text-xs">
+            <div class="p-3 rounded-xl bg-white/10">
+              <p class="text-cream/65">Assigned Rider</p>
+              <p id="tracked-rider-name" class="font-bold text-sm mt-0.5">Brian Omondi (KMFG 412T)</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white/10">
+              <p class="text-cream/65">Destination</p>
+              <p id="tracked-destination-text" class="font-bold text-sm mt-0.5 truncate">Syokimau / Utawala</p>
+            </div>
+            <div class="p-3 rounded-xl bg-white/10">
+              <p class="text-cream/65">Payment Status</p>
+              <p id="tracked-payment-text" class="font-bold text-mpesa-light text-sm mt-0.5">Paid via M-Pesa</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Timeline -->
+        <div id="tracking-steps-list" class="space-y-3">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-emerald-950 text-cream px-5 py-3 rounded-full shadow-2xl border border-gold/30 text-xs sm:text-sm font-medium flex items-center gap-2.5 opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+    <span class="w-2.5 h-2.5 rounded-full bg-mpesa"></span>
+    <span id="toast-message">Added to your bouquet bag</span>
+  </div>
+
+  <script>
+    // ==================== FLOWER CATALOG DATA WITH CUSTOM LIVE ANIMATED SVGs ====================
+    const flowers = [
+      {
+        id: 'velvet-roses',
+        name: 'Naivasha Red Velvet Roses',
+        category: 'Roses',
+        origin: 'Naivasha Highlands',
+        price: 3500,
+        stems: '24 Long-Stem Roses',
+        badge: 'Bestseller',
+        motionLabel: 'Gentle Breeze Sway',
+        description: 'Deep crimson long-stemmed Kenyan roses wrapped in signature emerald linen with baby’s breath.',
+        renderSVG: () => `
+          <svg viewBox="0 0 200 200" class="w-44 h-44 mx-auto overflow-visible">
+            <g class="anim-rose">
+              <!-- Stems & Leaves -->
+              <path d="M100 185 C98 145, 92 120, 88 92" stroke="#1b6d56" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M100 185 C104 145, 112 118, 118 96" stroke="#135240" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M94 142 C74 134, 66 122, 76 114 C86 114, 93 128, 94 142Z" fill="#1b6d56"/>
+              <path d="M108 134 C128 124, 138 112, 126 104 C116 104, 110 120, 108 134Z" fill="#135240"/>
+              <!-- Main Rose Bloom -->
+              <g transform="translate(86, 78)">
+                <circle cx="0" cy="0" r="28" fill="#881337"/>
+                <path d="M-22 -6 C-26 -24, 6 -32, 22 -14 C28 4, 12 24, -8 22 C-22 20, -24 6, -22 -6Z" fill="#be123c"/>
+                <path d="M-14 -4 C-16 -18, 4 -22, 14 -10 C18 2, 8 15, -5 14 C-14 12, -15 3, -14 -4Z" fill="#e11d48"/>
+                <path d="M-6 -2 C-6 -10, 4 -11, 8 -4 C10 2, 3 8, -3 7 Z" fill="#fda4af" opacity="0.7"/>
+              </g>
+              <!-- Secondary Rose Bloom -->
+              <g transform="translate(122, 88) scale(0.78)">
+                <circle cx="0" cy="0" r="25" fill="#9f1239"/>
+                <path d="M-18 -5 C-20 -20, 5 -26, 18 -11 C22 3, 10 20, -6 18Z" fill="#e11d48"/>
+                <circle cx="0" cy="-2" r="8" fill="#fb7185"/>
+              </g>
+            </g>
+            <!-- Floating Pollen Sparkles -->
+            <circle cx="62" cy="56" r="2.5" fill="#E2BE6B" class="sparkle-1"/>
+            <circle cx="142" cy="64" r="3" fill="#fda4af" class="sparkle-2"/>
+            <circle cx="105" cy="38" r="2" fill="#E2BE6B" class="sparkle-3"/>
+          </svg>
+        `
+      },
+      {
+        id: 'kenyan-sunflowers',
+        name: 'Golden Rift Valley Sunflowers',
+        category: 'Sunflowers',
+        origin: 'Nakuru & Eldoret',
+        price: 2800,
+        stems: '10 Radiant Sunflowers',
+        badge: 'Bright & Cheerful',
+        motionLabel: 'Solar Petal Rotation',
+        description: 'Vibrant golden-yellow Kenyan sunflowers symbolizing warmth, gratitude, and bright Nairobi mornings.',
+        renderSVG: () => `
+          <svg viewBox="0 0 200 200" class="w-44 h-44 mx-auto overflow-visible">
+            <!-- Stem -->
+            <path d="M100 188 L100 102" stroke="#1b6d56" stroke-width="5" stroke-linecap="round"/>
+            <path d="M100 152 C76 144, 68 130, 82 122 C94 122, 98 138, 100 152Z" fill="#1b6d56"/>
+            <path d="M100 140 C124 132, 132 118, 118 110 C106 110, 102 126, 100 140Z" fill="#135240"/>
+            <!-- Rotating Sunflower Head -->
+            <g transform="translate(100, 84)">
+              <g class="anim-sunflower">
+                ${Array.from({ length: 16 }).map((_, i) => `
+                  <ellipse cx="0" cy="-34" rx="7" ry="18" fill="${i % 2 === 0 ? '#f59e0b' : '#fbbf24'}" transform="rotate(${i * 22.5})"/>
+                `).join('')}
+                <circle cx="0" cy="0" r="21" fill="#451a03"/>
+                <circle cx="0" cy="0" r="15" fill="#78350f" stroke="#d97706" stroke-width="2" stroke-dasharray="2 3"/>
+              </g>
+            </g>
+            <circle cx="56" cy="54" r="2.8" fill="#fbbf24" class="sparkle-1"/>
+            <circle cx="146" cy="58" r="2.5" fill="#f59e0b" class="sparkle-2"/>
+          </svg>
+        `
+      },
+      {
+        id: 'casablanca-lilies',
+        name: 'White Casa Blanca Lilies',
+        category: 'Lilies',
+        origin: 'Limuru Highlands',
+        price: 4200,
+        stems: '8 Fragrant Oriental Stems',
+        badge: 'Luxury Scent',
+        motionLabel: 'Blooming Petal Pulse',
+        description: 'Pure ivory oriental lilies with delicate golden stamens and an unforgettable luxury fragrance.',
+        renderSVG: () => `
+          <svg viewBox="0 0 200 200" class="w-44 h-44 mx-auto overflow-visible">
+            <path d="M100 188 C98 150, 102 120, 100 95" stroke="#1b6d56" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <path d="M100 156 C78 152, 72 140, 86 135" stroke="#1b6d56" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <path d="M100 144 C122 140, 128 128, 114 123" stroke="#135240" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+            <g transform="translate(100, 84)">
+              <g class="anim-lily">
+                ${[0, 60, 120, 180, 240, 300].map((deg) => `
+                  <path d="M0 0 C-12 -18, -10 -42, 0 -50 C10 -42, 12 -18, 0 0Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" transform="rotate(${deg})"/>
+                `).join('')}
+                <circle cx="0" cy="0" r="8" fill="#fef08a"/>
+                <line x1="0" y1="0" x2="-12" y2="-16" stroke="#ca8a04" stroke-width="1.5"/>
+                <line x1="0" y1="0" x2="12" y2="-16" stroke="#ca8a04" stroke-width="1.5"/>
+                <line x1="0" y1="0" x2="0" y2="-20" stroke="#ca8a04" stroke-width="1.5"/>
+                <circle cx="-12" cy="-16" r="2.2" fill="#b45309"/>
+                <circle cx="12" cy="-16" r="2.2" fill="#b45309"/>
+                <circle cx="0" cy="-20" r="2.2" fill="#b45309"/>
+              </g>
+            </g>
+            <circle cx="64" cy="46" r="2.5" fill="#E2BE6B" class="sparkle-2"/>
+            <circle cx="138" cy="52" r="2.5" fill="#ffffff" class="sparkle-1"/>
+          </svg>
+        `
+      },
+      {
+        id: 'royal-orchids',
+        name: 'Royal Purple Phalaenopsis Orchids',
+        category: 'Orchids',
+        origin: 'Karen & Tigoni Conservatory',
+        price: 5400,
+        stems: 'Cascading Double Spike',
+        badge: 'Executive Gift',
+        motionLabel: 'Silk Cascade Wave',
+        description: 'Exotic cascading magenta-violet orchid blooms presented in a keepsake ceramic planter.',
+        renderSVG: () => `
+          <svg viewBox="0 0 200 200" class="w-44 h-44 mx-auto overflow-visible">
+            <!-- Ceramic Pot -->
+            <path d="M74 152 L126 152 L120 186 L80 186 Z" fill="#0d3b2e"/>
+            <rect x="70" y="146" width="60" height="8" rx="4" fill="#C89B3C"/>
+            <!-- Arching Orchid Stem -->
+            <g class="anim-orchid">
+              <path d="M100 146 C96 115, 108 75, 132 54" stroke="#1b6d56" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <!-- Orchid Bloom 1 -->
+              <g transform="translate(105, 96)">
+                <ellipse cx="-14" cy="0" rx="14" ry="10" fill="#a21caf"/>
+                <ellipse cx="14" cy="0" rx="14" ry="10" fill="#a21caf"/>
+                <ellipse cx="0" cy="-12" rx="9" ry="12" fill="#c026d3"/>
+                <ellipse cx="-9" cy="12" rx="8" ry="10" fill="#86198f"/>
+                <ellipse cx="9" cy="12" rx="8" ry="10" fill="#86198f"/>
+                <circle cx="0" cy="2" r="5" fill="#fde047"/>
+              </g>
+              <!-- Orchid Bloom 2 -->
+              <g transform="translate(124, 66) scale(0.85)">
+                <ellipse cx="-14" cy="0" rx="14" ry="10" fill="#c026d3"/>
+                <ellipse cx="14" cy="0" rx="14" ry="10" fill="#c026d3"/>
+                <ellipse cx="0" cy="-12" rx="9" ry="12" fill="#e879f9"/>
+                <circle cx="0" cy="2" r="5" fill="#fef08a"/>
+              </g>
+            </g>
+            <circle cx="72" cy="70" r="2.5" fill="#e879f9" class="sparkle-1"/>
+            <circle cx="148" cy="44" r="2.5" fill="#E2BE6B" class="sparkle-3"/>
+          </svg>
+        `
+      },
+      {
+        id: 'blush-peonies',
+        name: 'Blush Pink Peony & Spray Rose Cloud',
+        category: 'Seasonal Bouquets',
+        origin: 'Timau Highland Farms',
+        price: 4800,
+        stems: '16 Lush Peony & Rose Stems',
+        badge: 'Romantic Favorite',
+        motionLabel: 'Velvet Cloud Breathe',
+        description: 'Ruffled pastel-pink peonies paired with eucalyptus foliage for anniversaries and celebrations.',
+        renderSVG: () => `
+          <svg viewBox="0 0 200 200" class="w-44 h-44 mx-auto overflow-visible">
+            <path d="M100 186 L92 110 M100 186 L108 110" stroke="#1b6d56" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="76" cy="134" rx="14" ry="7" transform="rotate(-28 76 134)" fill="#2d6a4f"/>
+            <ellipse cx="124" cy="130" rx="14" ry="7" transform="rotate(28 124 130)" fill="#40916c"/>
+            <g transform="translate(100, 88)">
+              <g class="anim-peony">
+                <circle cx="0" cy="0" r="36" fill="#f9a8d4"/>
+                <circle cx="-12" cy="-8" r="20" fill="#f472b6" opacity="0.85"/>
+                <circle cx="14" cy="-6" r="19" fill="#fbcfe8" opacity="0.9"/>
+                <circle cx="0" cy="10" r="20" fill="#f472b6" opacity="0.8"/>
+                <circle cx="0" cy="-2" r="13" fill="#fdf2f8"/>
+                <circle cx="0" cy="-2" r="5" fill="#fbbf24"/>
+              </g>
+            </g>
+            <circle cx="58" cy="60" r="2.8" fill="#f9a8d4" class="sparkle-1"/>
+            <circle cx="144" cy="66" r="2.5" fill="#E2BE6B" class="sparkle-2"/>
+          </svg>
+        `
+      },
+      {
+        id: 'tropical-strelitzia',
+        name: 'Nairobi Sunset Bird of Paradise',
+        category: 'Seasonal Bouquets',
+        origin: 'Thika & Central Kenya',
+        price: 3900,
+        stems: '12 Tropical Strelitzia & Protea',
+        badge: 'Bold Statement',
+        motionLabel: 'Tropical Crest Sway',
+        description: 'Architectural orange-and-cobalt Strelitzia blooms arranged with lush tropical palm leaves.',
+        renderSVG: () => `
+          <svg viewBox="0 0 200 200" class="w-44 h-44 mx-auto overflow-visible">
+            <g class="anim-tropical">
+              <path d="M96 188 L96 96" stroke="#135240" stroke-width="5" stroke-linecap="round"/>
+              <path d="M96 145 C65 130, 56 105, 76 92 C88 106, 94 126, 96 145Z" fill="#1b6d56"/>
+              <!-- Bird of Paradise Crest -->
+              <g transform="translate(96, 86)">
+                <path d="M-8 10 L42 -4 L6 18 Z" fill="#0d3b2e"/>
+                <path d="M2 6 L12 -32 L20 4 Z" fill="#f97316"/>
+                <path d="M12 4 L26 -28 L28 2 Z" fill="#fb923c"/>
+                <path d="M20 2 L38 -20 L34 0 Z" fill="#ea580c"/>
+                <path d="M10 6 L24 -12 L26 4 Z" fill="#2563eb"/>
+              </g>
+            </g>
+            <circle cx="62" cy="52" r="2.5" fill="#fb923c" class="sparkle-2"/>
+            <circle cx="146" cy="50" r="2.8" fill="#E2BE6B" class="sparkle-1"/>
+          </svg>
+        `
+      }
+    ];
+
+    // ==================== STATE ====================
+    let cart = [
+      { id: 'velvet-roses', qty: 1 },
+      { id: 'kenyan-sunflowers', qty: 1 }
+    ];
+    let selectedCategory = 'All';
+    let searchQuery = '';
+    let activeHeroFlowerId = 'velvet-roses';
+
+    // Store demo + user-created orders for live tracking
+    const ordersDatabase = {
+      'FLR-2026-8492': {
+        id: 'FLR-2026-8492',
+        receipt: 'SL94K8M2P1',
+        destination: 'Syokimau / Utawala',
+        rider: 'Brian Omondi (KMFG 412T)',
+        eta: '18 mins',
+        progressPercent: 68,
+        headline: 'Rider En Route via Airport North Rd',
+        payment: 'Paid KES 6,550 via M-Pesa',
+        steps: [
+          { title: 'M-Pesa Payment Confirmed', time: '2:15 PM', desc: 'Lipa Na M-Pesa receipt SL94K8M2P1 verified.', done: true },
+          { title: 'Handcrafted at Embakasi Studio', time: '2:28 PM', desc: 'Stems hydrated, arranged & wrapped in cold-chain linen.', done: true },
+          { title: 'Dispatched from Embakasi Hub', time: '2:42 PM', desc: 'Rider Brian Omondi departed Airport North Rd.', done: true, current: true },
+          { title: 'Delivered to Recipient', time: 'Est. 3:00 PM', desc: 'Handover with photo confirmation.', done: false }
+        ]
+      }
+    };
+
+    // ==================== UTILITY FUNCTIONS ====================
+    const formatKES = (amount) => `KES ${amount.toLocaleString('en-KE')}`;
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+      }, 2800);
+    }
+
+    // ==================== HERO LIVE SHOWCASE ====================
+    function renderHeroShowcase() {
+      const previewEl = document.getElementById('hero-flower-preview');
+      const tabsEl = document.getElementById('hero-species-tabs');
+      const current = flowers.find((f) => f.id === activeHeroFlowerId) || flowers[0];
+
+      previewEl.innerHTML = `
+        <div class="w-full flex flex-col items-center justify-center">
+          ${current.renderSVG()}
+          <div class="mt-2 text-center">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold/20 text-gold-light text-[11px] font-semibold mb-1">
+              ${current.motionLabel}
+            </span>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">${current.name}</h3>
+            <p class="text-xs text-cream/75">${formatKES(current.price)} &bull; ${current.stems}</p>
+          </div>
+        </div>
+      `;
+
+      const featuredThree = flowers.slice(0, 3);
+      tabsEl.innerHTML = featuredThree.map((f) => {
+        const isActive = f.id === activeHeroFlowerId;
+        return `
+          <button type="button" data-hero-id="${f.id}" class="hero-tab-btn px-2.5 py-2 rounded-xl text-xs font-semibold transition text-center cursor-pointer ${
+            isActive
+              ? 'bg-gold text-emerald-950 shadow-md'
+              : 'bg-white/10 text-cream hover:bg-white/20'
+          }">
+            ${f.category}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.hero-tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeHeroFlowerId = btn.getAttribute('data-hero-id');
+          renderHeroShowcase();
+        });
+      });
+    }
+
+    // ==================== CATALOG RENDERING ====================
+    function renderCategoryFilters() {
+      const categories = ['All', 'Roses', 'Sunflowers', 'Lilies', 'Orchids', 'Seasonal Bouquets'];
+      const container = document.getElementById('category-filters');
+      container.innerHTML = categories.map((cat) => {
+        const active = cat === selectedCategory;
+        return `
+          <button type="button" data-cat="${cat}" class="cat-pill whitespace-nowrap px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${
+            active
+              ? 'bg-emerald-900 text-cream shadow-md'
+              : 'bg-cream text-emerald-900 border border-emerald-900/15 hover:bg-blush'
+          }">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.cat-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedCategory = btn.getAttribute('data-cat');
+          renderCategoryFilters();
+          renderFlowerGrid();
+        });
+      });
+    }
+
+    function renderFlowerGrid() {
+      const grid = document.getElementById('flower-grid');
+      const filtered = flowers.filter((f) => {
+        const matchesCat = selectedCategory === 'All' || f.category === selectedCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          f.name.toLowerCase().includes(q) ||
+          f.category.toLowerCase().includes(q) ||
+          f.origin.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 bg-cream rounded-3xl border border-emerald-900/10">
+            <p class="font-serif text-2xl font-bold text-emerald-950">No blooms matched "${searchQuery}"</p>
+            <p class="text-sm text-emerald-900/70 mt-1">Try searching for Roses, Sunflowers, Lilies, or Orchids.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((flower) => `
+        <article class="flower-card group relative rounded-3xl bg-cream border border-emerald-900/10 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <!-- Shimmer Sweep Overlay -->
+          <div class="shimmer-bar pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/40 to-transparent -translate-x-full z-10"></div>
+
+          <!-- Top Badges -->
+          <div class="p-5 pb-0 flex items-center justify-between gap-2 relative z-10">
+            <span class="px-3 py-1 rounded-full bg-emerald-900 text-cream text-[11px] font-semibold">
+              ${flower.badge}
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-emerald-900/10 text-[11px] font-medium text-emerald-900">
+              <span class="w-1.5 h-1.5 rounded-full bg-mpesa animate-ping"></span>
+              ${flower.motionLabel}
+            </span>
+          </div>
+
+          <!-- Live Animated Flower Illustration Stage -->
+          <div class="flower-stage py-4 px-6 flex items-center justify-center min-h-[210px]">
+            ${flower.renderSVG()}
+          </div>
+
+          <!-- Details & Actions -->
+          <div class="p-6 pt-3 bg-white flex-1 flex flex-col justify-between border-t border-emerald-900/10">
+            <div>
+              <div class="flex items-center justify-between text-xs text-emerald-800/75 font-medium">
+                <span>${flower.origin}</span>
+                <span>${flower.stems}</span>
+              </div>
+              <h3 class="font-serif text-2xl font-bold text-emerald-950 mt-1">${flower.name}</h3>
+              <p class="text-xs sm:text-sm text-emerald-900/75 mt-1.5 leading-relaxed">
+                ${flower.description}
+              </p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-emerald-900/10 flex items-center justify-between gap-3">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-emerald-900/60 block">Price</span>
+                <span class="text-lg font-extrabold text-emerald-950">${formatKES(flower.price)}</span>
+              </div>
+              <button type="button" data-add-id="${flower.id}" class="add-to-cart-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-900 hover:bg-emerald-800 text-cream text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+                <svg class="w-4 h-4 text-gold-light" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                <span>Add to Bag</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      document.querySelectorAll('.add-to-cart-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          addToCart(btn.getAttribute('data-add-id'));
+        });
+      });
+    }
+
+    // ==================== CART LOGIC ====================
+    function addToCart(flowerId) {
+      const existing = cart.find((item) => item.id === flowerId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: flowerId, qty: 1 });
+      }
+      const flower = flowers.find((f) => f.id === flowerId);
+      updateCartUI();
+      showToast(`Added "${flower.name}" to your bag`);
+    }
+
+    function changeQty(flowerId, delta) {
+      const idx = cart.findIndex((item) => item.id === flowerId);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+    }
+
+    function getCartTotals() {
+      const subtotal = cart.reduce((sum, item) => {
+        const flower = flowers.find((f) => f.id === item.id);
+        return sum + (flower ? flower.price * item.qty : 0);
+      }, 0);
+      const zoneSelect = document.getElementById('delivery-zone-select');
+      const deliveryFee = cart.length > 0 ? parseInt(zoneSelect.value, 10) : 0;
+      const selectedOption = zoneSelect.options[zoneSelect.selectedIndex];
+      const zoneName = selectedOption ? selectedOption.getAttribute('data-zone') : 'Embakasi';
+      return { subtotal, deliveryFee, total: subtotal + deliveryFee, zoneName };
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-badge').textContent = totalCount;
+
+      const container = document.getElementById('cart-items-container');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center rounded-2xl bg-white border border-emerald-900/10">
+            <p class="font-serif text-xl font-bold text-emerald-950">Your bouquet bag is empty</p>
+            <p class="text-xs text-emerald-900/70 mt-1">Select any live bloom from our Embakasi collection to begin.</p>
+          </div>
+        `;
+      } else {
+        container.innerHTML = cart.map((item) => {
+          const flower = flowers.find((f) => f.id === item.id);
+          return `
+            <div class="p-3.5 rounded-2xl bg-white border border-emerald-900/10 flex items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <h4 class="font-serif text-lg font-bold text-emerald-950 truncate">${flower.name}</h4>
+                <p class="text-xs text-emerald-900/65">${formatKES(flower.price)} each</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-qty-id="${flower.id}" data-delta="-1" class="qty-btn w-7 h-7 rounded-full bg-cream hover:bg-blush text-emerald-950 font-bold text-sm flex items-center justify-center cursor-pointer">-</button>
+                <span class="w-5 text-center text-sm font-bold text-emerald-950">${item.qty}</span>
+                <button type="button" data-qty-id="${flower.id}" data-delta="1" class="qty-btn w-7 h-7 rounded-full bg-cream hover:bg-blush text-emerald-950 font-bold text-sm flex items-center justify-center cursor-pointer">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.qty-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            changeQty(btn.getAttribute('data-qty-id'), parseInt(btn.getAttribute('data-delta'), 10));
+          });
+        });
+      }
+
+      const { subtotal, deliveryFee, total } = getCartTotals();
+      document.getElementById('cart-subtotal').textContent = formatKES(subtotal);
+      document.getElementById('cart-delivery-fee').textContent = formatKES(deliveryFee);
+      document.getElementById('cart-total').textContent = formatKES(total);
+    }
+
+    function openCartDrawer() {
+      const backdrop = document.getElementById('cart-drawer-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        drawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCartDrawer() {
+      const backdrop = document.getElementById('cart-drawer-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      backdrop.classList.add('opacity-0');
+      drawer.classList.add('translate-x-full');
+      setTimeout(() => backdrop.classList.add('hidden'), 300);
+    }
+
+    // ==================== M-PESA STK PUSH MODAL FLOW ====================
+    function openMpesaModal() {
+      if (cart.length === 0) {
+        addToCart('velvet-roses');
+      }
+      closeCartDrawer();
+      const { total, zoneName } = getCartTotals();
+      document.getElementById('mpesa-amount-display').textContent = formatKES(total);
+      document.getElementById('mpesa-zone-display').textContent = zoneName;
+
+      // Reset modal to step 1
+      document.getElementById('mpesa-step-form').classList.remove('hidden');
+      document.getElementById('mpesa-step-waiting').classList.add('hidden');
+      document.getElementById('mpesa-step-success').classList.add('hidden');
+      document.getElementById('mpesa-phone-error').classList.add('hidden');
+
+      const modal = document.getElementById('mpesa-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMpesaModal() {
+      const modal = document.getElementById('mpesa-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function triggerMpesaStkPush() {
+      const phoneInput = document.getElementById('mpesa-phone-input').value.trim();
+      const cleaned = phoneInput.replace(/\s+/g, '');
+      const isValidKenyan = /^(?:254|\+254|0)?(7|1)\d{8}$/.test(cleaned);
+
+      if (!isValidKenyan) {
+        document.getElementById('mpesa-phone-error').classList.remove('hidden');
+        return;
+      }
+      document.getElementById('mpesa-phone-error').classList.add('hidden');
+
+      const { total, zoneName } = getCartTotals();
+      const recipient = document.getElementById('recipient-name-input').value.trim() || 'Valued Client';
+
+      document.getElementById('stk-amount-text').textContent = formatKES(total);
+      document.getElementById('stk-phone-text').textContent = phoneInput;
+
+      document.getElementById('mpesa-step-form').classList.add('hidden');
+      document.getElementById('mpesa-step-waiting').classList.remove('hidden');
+
+      const bar = document.getElementById('stk-progress-bar');
+      bar.style.width = '30%';
+      setTimeout(() => { bar.style.width = '72%'; }, 700);
+      setTimeout(() => { bar.style.width = '100%'; }, 1500);
+
+      setTimeout(() => {
+        const receiptCode = 'TL' + Math.random().toString(36).substring(2, 10).toUpperCase();
+        const newOrderId = 'FLR-2026-' + Math.floor(1000 + Math.random() * 9000);
+        const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        ordersDatabase[newOrderId] = {
+          id: newOrderId,
+          receipt: receiptCode,
+          destination: zoneName,
+          rider: 'Kevin Mwangi (KMGH 908P)',
+          eta: '32 mins',
+          progressPercent: 35,
+          headline: `Preparing Fresh Bouquets for ${recipient}`,
+          payment: `Paid ${formatKES(total)} via M-Pesa`,
+          steps: [
+            { title: 'M-Pesa Payment Confirmed', time: nowTime, desc: `Lipa Na M-Pesa receipt ${receiptCode} verified.`, done: true },
+            { title: 'Florist Arrangement at Embakasi Hub', time: 'In Progress', desc: 'Stems being hydrated and wrapped at Airport North Rd.', done: true, current: true },
+            { title: 'Rider Dispatch Across Nairobi', time: 'Pending', desc: `Assigned rider heading to ${zoneName}.`, done: false },
+            { title: 'Delivered to Recipient', time: 'Est. +32 mins', desc: `Handover to ${recipient}.`, done: false }
+          ]
+        };
+
+        document.getElementById('receipt-code-display').textContent = receiptCode;
+        document.getElementById('new-order-id-display').textContent = newOrderId;
+        document.getElementById('tracking-id-input').value = newOrderId;
+
+        document.getElementById('mpesa-step-waiting').classList.add('hidden');
+        document.getElementById('mpesa-step-success').classList.remove('hidden');
+
+        // Clear cart after successful payment
+        cart = [];
+        updateCartUI();
+      }, 2200);
+    }
+
+    // ==================== LIVE ORDER TRACKING MODAL ====================
+    function renderTrackingOrder(orderId) {
+      const normalized = orderId.trim().toUpperCase();
+      const order = ordersDatabase[normalized] || ordersDatabase['FLR-2026-8492'];
+
+      document.getElementById('tracked-order-code').textContent = order.id;
+      document.getElementById('tracked-status-headline').textContent = order.headline;
+      document.getElementById('tracked-eta-badge').textContent = `ETA: ${order.eta}`;
+      document.getElementById('tracked-rider-name').textContent = order.rider;
+      document.getElementById('tracked-destination-text').textContent = order.destination;
+      document.getElementById('tracked-dest-label').textContent = order.destination.split('/')[0].trim();
+      document.getElementById('tracked-payment-text').textContent = order.payment;
+
+      // Update SVG Rider Position (x ranges from 45 to 415)
+      const xPos = Math.round(45 + (370 * (order.progressPercent / 100)));
+      document.getElementById('tracker-progress-line').setAttribute('x2', xPos);
+      document.getElementById('rider-marker').setAttribute('transform', `translate(${xPos}, 36)`);
+
+      const stepsContainer = document.getElementById('tracking-steps-list');
+      stepsContainer.innerHTML = order.steps.map((step) => `
+        <div class="p-4 rounded-2xl bg-white border ${step.current ? 'border-mpesa ring-1 ring-mpesa/30' : 'border-emerald-900/10'} flex items-start gap-3.5">
+          <div class="mt-0.5 w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${
+            step.done ? 'bg-mpesa text-white' : 'bg-gray-200 text-gray-500'
+          }">
+            ${step.done
+              ? '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>'
+              : '<span class="w-2 h-2 rounded-full bg-gray-400"></span>'
+            }
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <h5 class="text-sm font-bold text-emerald-950">${step.title}</h5>
+              <span class="text-xs font-semibold ${step.current ? 'text-mpesa-dark' : 'text-emerald-900/60'}">${step.time}</span>
+            </div>
+            <p class="text-xs text-emerald-900/75 mt-0.5">${step.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openTrackerModal(orderIdToLoad) {
+      closeMpesaModal();
+      closeCartDrawer();
+      const input = document.getElementById('tracking-id-input');
+      if (orderIdToLoad) input.value = orderIdToLoad;
+      renderTrackingOrder(input.value);
+      const modal = document.getElementById('tracker-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeTrackerModal() {
+      const modal = document.getElementById('tracker-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ==================== FLOATING BOTANICAL PETALS CANVAS ====================
+    function initFloatingPetals() {
+      const canvas = document.getElementById('petals-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const colors = ['rgba(244, 114, 182, 0.28)', 'rgba(226, 190, 107, 0.3)', 'rgba(246, 231, 228, 0.55)', 'rgba(27, 109, 86, 0.16)'];
+      const petals = Array.from({ length: 22 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: 4 + Math.random() * 6,
+        speedY: 0.35 + Math.random() * 0.65,
+        speedX: -0.3 + Math.random() * 0.6,
+        angle: Math.random() * Math.PI * 2,
+        spin: -0.015 + Math.random() * 0.03,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        petals.forEach((p) => {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.angle) * 0.35;
+          p.angle += p.spin;
+
+          if (p.y > height + 15) {
+            p.y = -15;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 15) p.x = -15;
+          if (p.x < -15) p.x = width + 15;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r, p.r * 0.58, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+
+    // ==================== INITIALIZATION & EVENT WIRING ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHeroShowcase();
+      renderCategoryFilters();
+      renderFlowerGrid();
+      updateCartUI();
+      initFloatingPetals();
+
+      // Search & Delivery Zone Listeners
+      document.getElementById('flower-search').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderFlowerGrid();
+      });
+      document.getElementById('delivery-zone-select').addEventListener('change', updateCartUI);
+
+      // Cart Drawer Buttons
+      document.getElementById('open-cart-btn').addEventListener('click', openCartDrawer);
+      document.getElementById('close-cart-btn').addEventListener('click', closeCartDrawer);
+      document.getElementById('cart-drawer-backdrop').addEventListener('click', closeCartDrawer);
+
+      // M-Pesa Payment Buttons
+      document.getElementById('checkout-mpesa-btn').addEventListener('click', openMpesaModal);
+      document.getElementById('hero-mpesa-quick-btn').addEventListener('click', openMpesaModal);
+      document.getElementById('hub-mpesa-btn').addEventListener('click', openMpesaModal);
+      document.getElementById('close-mpesa-btn').addEventListener('click', closeMpesaModal);
+      document.getElementById('send-stk-btn').addEventListener('click', triggerMpesaStkPush);
+      document.getElementById('track-new-order-btn').addEventListener('click', () => {
+        const orderId = document.getElementById('new-order-id-display').textContent;
+        openTrackerModal(orderId);
+      });
+
+      // Live Order Tracker Buttons
+      document.getElementById('open-tracker-btn').addEventListener('click', () => openTrackerModal());
+      document.getElementById('hub-track-btn').addEventListener('click', () => openTrackerModal());
+      document.getElementById('footer-track-btn').addEventListener('click', () => openTrackerModal());
+      document.getElementById('close-tracker-btn').addEventListener('click', closeTrackerModal);
+      document.getElementById('lookup-order-btn').addEventListener('click', () => {
+        const val = document.getElementById('tracking-id-input').value;
+        renderTrackingOrder(val);
+        showToast(`Tracking updated for ${val.toUpperCase()}`);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #18181b;
+    background-color: #f8f7f4;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Species-specific live botanical animations (compositor-only: transform, opacity, filter) */
+@keyframes bloomRoseUnfurl {
+  0%, 100% {
+    transform: scale(1.01) rotate(-0.8deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) rotate(0.9deg) translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes bloomSunflowerHeliotropic {
+  0%, 100% {
+    transform: scale(1.02) rotate(-1.8deg) translate3d(-2px, 0, 0);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.04) rotate(1.8deg) translate3d(2px, -2px, 0);
+    filter: brightness(1.05);
+  }
+}
+
+@keyframes bloomLilyBreeze {
+  0%, 100% {
+    transform: scale(1.015) translate3d(-3px, 0, 0) rotate(-1deg);
+  }
+  50% {
+    transform: scale(1.035) translate3d(3px, -4px, 0) rotate(1.2deg);
+  }
+}
+
+@keyframes bloomOrchidCascade {
+  0%, 100% {
+    transform: scale(1.01) translate3d(0, 1px, 0) rotate(-0.6deg);
+  }
+  50% {
+    transform: scale(1.035) translate3d(2px, -5px, 0) rotate(0.8deg);
+  }
+}
+
+@keyframes bloomProteaCrown {
+  0%, 100% {
+    transform: scale(1.01) rotate(-0.5deg);
+    filter: contrast(1);
+  }
+  50% {
+    transform: scale(1.05) rotate(0.7deg);
+    filter: contrast(1.04);
+  }
+}
+
+@keyframes bloomSignatureMix {
+  0%, 100% {
+    transform: scale(1.015) rotate(-0.9deg) translate3d(0, 0, 0);
+  }
+  33% {
+    transform: scale(1.038) rotate(0.6deg) translate3d(2px, -3px, 0);
+  }
+  66% {
+    transform: scale(1.028) rotate(1.1deg) translate3d(-2px, -2px, 0);
+  }
+}
+
+/* Vector botanical SVG keyframe animations */
+@keyframes swayGentle {
+  0%, 100% { transform: rotate(-3deg) translate3d(0, 0, 0); }
+  50% { transform: rotate(3.5deg) translate3d(0, -3px, 0); }
+}
+
+@keyframes bloomPulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 6px 12px rgba(22, 56, 40, 0.12)); }
+  50% { transform: scale(1.07); filter: drop-shadow(0 12px 20px rgba(200, 155, 60, 0.25)); }
+}
+
+@keyframes sunRotate {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(6deg) scale(1.05); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes floatSparkle {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0.45; }
+  50% { transform: translate3d(0, -9px, 0) scale(1.2); opacity: 1; }
+}
+
+@keyframes breatheWave {
+  0%, 100% { transform: translate3d(0, 0, 0) skewX(0deg); }
+  33% { transform: translate3d(0, -4px, 0) skewX(1.5deg); }
+  66% { transform: translate3d(0, -2px, 0) skewX(-1.5deg); }
+}
+
+@keyframes shimmerSweep {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -8px, 0) rotate(0deg) scale(0.92);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.72;
+  }
+  80% {
+    opacity: 0.58;
+  }
+  100% {
+    transform: translate3d(18px, 34px, 0) rotate(28deg) scale(1.05);
+    opacity: 0;
+  }
+}
+
+@keyframes stemGentleWave {
+  0%, 100% {
+    transform: rotate(-3deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(3.5deg) translate3d(1px, -2px, 0);
+  }
+}
+
+@keyframes routeDashFlow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.anim-rose-unfurl {
+  animation: bloomRoseUnfurl var(--bloom-duration, 6.5s) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.anim-sunflower-heliotropic {
+  animation: bloomSunflowerHeliotropic var(--bloom-duration, 7.2s) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform, filter;
+}
+
+.anim-lily-breeze {
+  animation: bloomLilyBreeze var(--bloom-duration, 6.8s) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.anim-orchid-cascade {
+  animation: bloomOrchidCascade var(--bloom-duration, 7.6s) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.anim-protea-crown {
+  animation: bloomProteaCrown var(--bloom-duration, 8s) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform, filter;
+}
+
+.anim-signature-mix {
+  animation: bloomSignatureMix var(--bloom-duration, 7s) cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
+}
+
+.anim-rose-svg {
+  transform-origin: 50% 88%;
+  animation: swayGentle var(--bloom-duration, 4.2s) ease-in-out infinite;
+}
+
+.anim-sunflower-svg {
+  transform-origin: 50% 50%;
+  animation: sunRotate var(--bloom-duration, 6s) ease-in-out infinite;
+}
+
+.anim-lily-svg {
+  transform-origin: 50% 85%;
+  animation: bloomPulse var(--bloom-duration, 3.8s) ease-in-out infinite;
+}
+
+.anim-orchid-svg {
+  transform-origin: 50% 80%;
+  animation: breatheWave var(--bloom-duration, 4.6s) ease-in-out infinite;
+}
+
+.anim-peony-svg {
+  transform-origin: 50% 55%;
+  animation: bloomPulse var(--bloom-duration, 4.5s) ease-in-out infinite;
+}
+
+.anim-tropical-svg {
+  transform-origin: 45% 90%;
+  animation: swayGentle var(--bloom-duration, 3.6s) ease-in-out infinite;
+}
+
+.sparkle-1 { animation: floatSparkle 2.8s ease-in-out infinite; }
+.sparkle-2 { animation: floatSparkle 3.4s ease-in-out infinite 0.8s; }
+.sparkle-3 { animation: floatSparkle 3.1s ease-in-out infinite 1.5s; }
+
+.flower-card:hover .shimmer-bar {
+  animation: shimmerSweep 1.1s ease-in-out;
+}
+
+.anim-petal-drift {
+  animation: petalDrift var(--petal-duration, 5.5s) ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.anim-stem-wave {
+  transform-origin: bottom center;
+  animation: stemGentleWave var(--bloom-duration, 5.2s) ease-in-out infinite;
+  will-change: transform;
+}
+
+.anim-route-flow {
+  stroke-dasharray: 8 8;
+  animation: routeDashFlow 1.8s linear infinite;
+}
+
+.motion-paused * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-rose-unfurl,
+  .anim-sunflower-heliotropic,
+  .anim-lily-breeze,
+  .anim-orchid-cascade,
+  .anim-protea-crown,
+  .anim-signature-mix,
+  .anim-rose-svg,
+  .anim-sunflower-svg,
+  .anim-lily-svg,
+  .anim-orchid-svg,
+  .anim-peony-svg,
+  .anim-tropical-svg,
+  .sparkle-1,
+  .sparkle-2,
+  .sparkle-3,
+  .anim-petal-drift,
+  .anim-stem-wave,
+  .anim-route-flow {
+    animation: none !important;
+  }
+}

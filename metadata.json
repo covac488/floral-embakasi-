@@ -1,0 +1,6 @@
+{
+  "name": "floral",
+  "description": "Local florist marketplace in Embakasi, Nairobi with hand-tied arrangements, live botanical animations, M-Pesa checkout, and live doorstep delivery tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
